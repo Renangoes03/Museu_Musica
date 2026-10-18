@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bege">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:id="@+id/txtVoltar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="‹"
+            android:textSize="38sp"
+            android:textColor="@color/azul_escuro"/>
+
+        <TextView
+            android:id="@+id/txtTituloCabecalho"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Tipo de visita"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="@color/azul_escuro"/>
+
+        <TextView
+            android:id="@+id/txtMusica"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="♫"
+            android:textSize="25sp"
+            android:textColor="@color/azul_escuro"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tipo de visita"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/azul_escuro" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Qual tipo de visita você deseja agendar?"
+                android:textColor="@color/cinza_texto" />
+
+            <LinearLayout
+                android:id="@+id/opcaoExposicao"
+                android:layout_width="match_parent"
+                android:layout_height="82dp"
+                android:layout_marginTop="20dp"
+                android:padding="14dp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_card">
+
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="♫"
+                    android:textSize="28sp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Exposição"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Conheça a história dos instrumentos e artistas."
+                        android:textSize="12sp"
+                        android:textColor="@color/cinza_texto"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="25dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textSize="25sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/opcaoGuiada"
+                android:layout_width="match_parent"
+                android:layout_height="82dp"
+                android:layout_marginTop="8dp"
+                android:padding="14dp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_selected">
+
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="♙"
+                    android:textSize="28sp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Visita guiada"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Com um especialista em música."
+                        android:textSize="12sp"
+                        android:textColor="@color/cinza_texto"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="25dp"
+                    android:layout_height="wrap_content"
+                    android:text="✓"
+                    android:textSize="20sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/opcaoEvento"
+                android:layout_width="match_parent"
+                android:layout_height="82dp"
+                android:layout_marginTop="8dp"
+                android:padding="14dp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_card">
+
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="♢"
+                    android:textSize="28sp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Evento especial"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Shows, palestras e oficinas."
+                        android:textSize="12sp"
+                        android:textColor="@color/cinza_texto"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="25dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textSize="25sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/opcaoOutra"
+                android:layout_width="match_parent"
+                android:layout_height="82dp"
+                android:layout_marginTop="8dp"
+                android:padding="14dp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_card">
+
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="☆"
+                    android:textSize="30sp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Outra"
+                        android:textStyle="bold"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Atividades especiais."
+                        android:textSize="12sp"
+                        android:textColor="@color/cinza_texto"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="25dp"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textSize="25sp"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnContinuar"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="22dp"
+                android:text="Continuar"
+                android:textColor="@color/branco"
+                android:background="@drawable/bg_button_dark"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

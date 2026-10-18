@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bege">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:id="@+id/txtVoltar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="‹"
+            android:textSize="38sp"
+            android:textColor="@color/azul_escuro"/>
+
+        <TextView
+            android:id="@+id/txtTituloCabecalho"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Dados do grupo"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="@color/azul_escuro"/>
+
+        <TextView
+            android:id="@+id/txtMusica"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="♫"
+            android:textSize="25sp"
+            android:textColor="@color/azul_escuro"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dados do grupo"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/azul_escuro"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Preencha as informações do responsável e do grupo."
+                android:textColor="@color/cinza_texto"/>
+
+            <EditText
+                android:id="@+id/edtNome"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="20dp"
+                android:hint="Ex.: João Silva"
+                android:padding="14dp"
+                android:background="@drawable/bg_input"
+                android:inputType="textPersonName"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nome do responsável *"
+                android:textSize="12sp"/>
+
+            <EditText
+                android:id="@+id/edtEmail"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:hint="exemplo@email.com"
+                android:padding="14dp"
+                android:background="@drawable/bg_input"
+                android:inputType="textEmailAddress"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="E-mail para confirmação *"
+                android:textSize="12sp"/>
+
+            <EditText
+                android:id="@+id/edtTelefone"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:hint="(11) 98765-4321"
+                android:padding="14dp"
+                android:background="@drawable/bg_input"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Telefone do responsável *"
+                android:textSize="12sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Quantidade de visitantes (máx. 30) *"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_card">
+
+                <Button
+                    android:id="@+id/btnMenos"
+                    android:layout_width="55dp"
+                    android:layout_height="48dp"
+                    android:text="−"/>
+
+                <TextView
+                    android:id="@+id/txtQuantidade"
+                    android:layout_width="80dp"
+                    android:layout_height="48dp"
+                    android:gravity="center"
+                    android:text="30"
+                    android:textSize="18sp"
+                    android:textStyle="bold"/>
+
+                <Button
+                    android:id="@+id/btnMais"
+                    android:layout_width="55dp"
+                    android:layout_height="48dp"
+                    android:text="+"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:padding="10dp"
+                android:text="ⓘ  O grupo pode ter no máximo 30 visitantes."
+                android:textColor="@color/cinza_texto"
+                android:background="@drawable/bg_card"/>
+
+            <Button
+                android:id="@+id/btnContinuar"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="18dp"
+                android:text="Continuar"
+                android:textColor="@color/branco"
+                android:background="@drawable/bg_button_dark"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

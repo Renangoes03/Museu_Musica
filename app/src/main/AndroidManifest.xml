@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.museudamusica">
+
+    <application
+        android:allowBackup="true"
+        android:label="Museu da Música"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MuseuDaMusica">
+
+        <activity
+            android:name=".activity.MinhasVisitasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.AgendamentoRealizadoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.ConfirmacaoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.DadosGrupoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.HorarioActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.DataActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.TipoVisitaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>

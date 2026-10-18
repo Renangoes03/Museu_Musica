@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="azul_escuro">#071923</color>
+<color name="azul_card">#102832</color>
+<color name="bege">#F4F1E9</color>
+<color name="bege_selecionado">#E8D8B8</color>
+<color name="dourado">#D5B77A</color>
+<color name="cinza_texto">#666666</color>
+<color name="branco">#FFFFFF</color>
+<color name="preto">#111111</color>
+<color name="cinza_borda">#D8D5CE</color>
+</resources>
