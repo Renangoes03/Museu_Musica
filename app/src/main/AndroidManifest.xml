@@ -9,6 +9,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MuseuDaMusica">
 
+        <!-- Login e cadastro -->
+        <activity
+            android:name=".activity.LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.CadastroActivity"
+            android:exported="false" />
+
+        <!-- Agendamentos -->
         <activity
             android:name=".activity.MinhasVisitasActivity"
             android:exported="false" />
@@ -37,6 +47,7 @@
             android:name=".activity.TipoVisitaActivity"
             android:exported="false" />
 
+        <!-- Tela inicial -->
         <activity
             android:name=".activity.MainActivity"
             android:exported="true">

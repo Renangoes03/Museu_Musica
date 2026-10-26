@@ -16,6 +16,22 @@ public class ConfirmacaoActivity extends BaseActivity {
         configurarStatusBar();
         setContentView(R.layout.activity_confirmacao);
 
+        TextView txtMusica = findViewById(R.id.txtMusica);
+
+        txtMusica.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    ConfirmacaoActivity.this,
+                    MainActivity.class
+            );
+
+            intent.setFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                            Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+        });
+
         configurarCabecalho(
                 findViewById(android.R.id.content),
                 "Confirmação",
