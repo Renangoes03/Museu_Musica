@@ -54,19 +54,43 @@
             android:textColorHint="@color/cinza_texto"
             android:textSize="15sp" />
 
-        <EditText
-            android:id="@+id/editLoginSenha"
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="14dp"
             android:background="@drawable/background_caixa_texto"
-            android:hint="Digite sua senha"
-            android:paddingHorizontal="16dp"
-            android:singleLine="true"
-            android:inputType="textPassword"
-            android:textColor="@color/preto"
-            android:textColorHint="@color/cinza_texto"
-            android:textSize="15sp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/editLoginSenha"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="Digite sua senha"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp"
+                android:singleLine="true"
+                android:inputType="textPassword"
+                android:textColor="@color/preto"
+                android:textColorHint="@color/cinza_texto"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/botaoVerSenha"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:src="@android:drawable/ic_menu_view"
+                android:contentDescription="Mostrar senha"
+                android:scaleType="center"
+                android:padding="12dp"
+                android:tint="@color/cinza_texto" />
+
+        </LinearLayout>
+
 
         <Button
             android:id="@+id/botao_continuar"

@@ -1,6 +1,10 @@
 
 package com.example.museudamusica.activity;
 
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.HideReturnsTransformationMethod;
+import android.widget.ImageButton;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -42,6 +46,20 @@ public class CadastroActivity extends AppCompatActivity {
         btnCadastrar = findViewById(R.id.btnCadastrar);
         btnVoltarLogin = findViewById(R.id.btnVoltarLogin);
         progressoCadastro = findViewById(R.id.progresso_cadastro);
+
+        // Botões para mostrar e ocultar as senhas
+        ImageButton botaoVerSenha =
+                findViewById(R.id.botaoVerSenhaCadastro);
+
+        ImageButton botaoVerConfirmarSenha =
+                findViewById(R.id.botaoVerConfirmarSenha);
+
+        configurarVisualizacaoSenha(
+                editCadastroSenha, botaoVerSenha);
+
+        configurarVisualizacaoSenha(
+                editCadastroConfirmarSenha,
+                botaoVerConfirmarSenha);
 
         // Botão para cadastrar
         btnCadastrar.setOnClickListener(v -> cadastrarUsuario());
@@ -152,5 +170,43 @@ public class CadastroActivity extends AppCompatActivity {
 
         startActivity(intent);
         finish();
+    }
+
+    // Mostrar e ocultar a senha
+    private void configurarVisualizacaoSenha(
+            final EditText campoSenha,
+            final ImageButton botaoVerSenha) {
+
+        botaoVerSenha.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                int posicao = campoSenha.getSelectionStart();
+
+                if (campoSenha.getTransformationMethod()
+                        instanceof PasswordTransformationMethod) {
+
+                    // Mostrar senha
+                    campoSenha.setTransformationMethod(
+                            HideReturnsTransformationMethod.getInstance());
+
+                    botaoVerSenha.setContentDescription("Ocultar senha");
+
+                } else {
+
+                    // Ocultar senha
+                    campoSenha.setTransformationMethod(
+                            PasswordTransformationMethod.getInstance());
+
+                    botaoVerSenha.setContentDescription("Mostrar senha");
+                }
+
+                // Manter a posição do cursor
+                if (posicao >= 0) {
+                    campoSenha.setSelection(
+                            Math.min(posicao, campoSenha.length()));
+                }
+            }
+        });
     }
 }
