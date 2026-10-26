@@ -6,6 +6,9 @@ import android.widget.LinearLayout;
 
 import com.example.museudamusica.R;
 
+import android.content.Intent;
+import android.widget.TextView;
+
 public class TipoVisitaActivity extends BaseActivity {
 
     private String tipoSelecionado = "Visita guiada";
@@ -15,6 +18,24 @@ public class TipoVisitaActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         configurarStatusBar();
         setContentView(R.layout.activity_tipo_visita);
+
+
+        TextView txtMusica = findViewById(R.id.txtMusica);
+
+        txtMusica.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    TipoVisitaActivity.this,
+                    MainActivity.class
+            );
+
+            intent.setFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                            Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+            startActivity(intent);
+        });
+
 
         configurarCabecalho(findViewById(android.R.id.content), "Tipo de visita", MainActivity.class);
 

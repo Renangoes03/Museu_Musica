@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -6,9 +5,10 @@
     android:orientation="vertical"
     android:background="@color/bege">
 
+    <!-- Cabeçalho -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="62dp"
+        android:layout_height="60dp"
         android:gravity="center_vertical"
         android:paddingStart="12dp"
         android:paddingEnd="12dp">
@@ -20,7 +20,10 @@
             android:gravity="center"
             android:text="‹"
             android:textSize="38sp"
-            android:textColor="@color/azul_escuro"/>
+            android:textColor="@color/azul_escuro"
+            android:contentDescription="Voltar"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:id="@+id/txtTituloCabecalho"
@@ -29,9 +32,9 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="Dados do grupo"
+            android:textSize="17sp"
             android:textStyle="bold"
-            android:textSize="16sp"
-            android:textColor="@color/azul_escuro"/>
+            android:textColor="@color/azul_escuro" />
 
         <TextView
             android:id="@+id/txtMusica"
@@ -39,138 +42,234 @@
             android:layout_height="48dp"
             android:gravity="center"
             android:text="♫"
-            android:textSize="25sp"
-            android:textColor="@color/azul_escuro"/>
+            android:textSize="27sp"
+            android:textColor="@color/azul_escuro"
+            android:contentDescription="Ir para o início"
+            android:clickable="true"
+            android:focusable="true" />
+
     </LinearLayout>
 
+    <!-- Conteúdo rolável -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="24dp">
 
+            <!-- Título e descrição -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Dados do grupo"
-                android:textSize="26sp"
+                android:text="Quem vai visitar?"
+                android:textSize="28sp"
                 android:textStyle="bold"
-                android:textColor="@color/azul_escuro"/>
+                android:textColor="@color/azul_escuro" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Preencha as informações do responsável e do grupo."
-                android:textColor="@color/cinza_texto"/>
+                android:layout_marginTop="8dp"
+                android:text="Informe os dados do responsável e a quantidade de visitantes."
+                android:textSize="15sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/cinza_texto" />
+
+            <!-- Nome -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="7dp"
+                android:text="Nome do responsável *"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/azul_escuro" />
 
             <EditText
                 android:id="@+id/edtNome"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="20dp"
-                android:hint="Ex.: João Silva"
-                android:padding="14dp"
+                android:layout_height="54dp"
                 android:background="@drawable/bg_input"
-                android:inputType="textPersonName"/>
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:hint="Ex.: João Silva"
+                android:textSize="15sp"
+                android:textColor="@color/azul_escuro"
+                android:textColorHint="@color/cinza_texto"
+                android:inputType="textPersonName|textCapWords"
+                android:singleLine="true"
+                android:imeOptions="actionNext" />
 
+            <!-- E-mail -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nome do responsável *"
-                android:textSize="12sp"/>
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="7dp"
+                android:text="E-mail para confirmação *"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/azul_escuro" />
 
             <EditText
                 android:id="@+id/edtEmail"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:hint="exemplo@email.com"
-                android:padding="14dp"
+                android:layout_height="54dp"
                 android:background="@drawable/bg_input"
-                android:inputType="textEmailAddress"/>
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:hint="exemplo@email.com"
+                android:textSize="15sp"
+                android:textColor="@color/azul_escuro"
+                android:textColorHint="@color/cinza_texto"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:imeOptions="actionNext" />
 
+            <!-- Telefone -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="E-mail para confirmação *"
-                android:textSize="12sp"/>
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="7dp"
+                android:text="Telefone do responsável *"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/azul_escuro" />
 
             <EditText
                 android:id="@+id/edtTelefone"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
                 android:hint="(11) 98765-4321"
-                android:padding="14dp"
-                android:background="@drawable/bg_input"/>
+                android:textSize="15sp"
+                android:textColor="@color/azul_escuro"
+                android:textColorHint="@color/cinza_texto"
+                android:inputType="phone"
+                android:singleLine="true"
+                android:imeOptions="actionDone" />
+
+            <!-- Quantidade -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="26dp"
+                android:text="Quantidade de visitantes *"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:textColor="@color/azul_escuro" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Telefone do responsável *"
-                android:textSize="12sp"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Quantidade de visitantes (máx. 30) *"
-                android:textStyle="bold"/>
+                android:layout_marginTop="4dp"
+                android:text="Selecione de 1 a 30 pessoas."
+                android:textSize="13sp"
+                android:textColor="@color/cinza_texto" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="76dp"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
                 android:gravity="center"
-                android:background="@drawable/bg_card">
+                android:background="@drawable/bg_card"
+                android:padding="8dp">
 
                 <Button
                     android:id="@+id/btnMenos"
-                    android:layout_width="55dp"
-                    android:layout_height="48dp"
-                    android:text="−"/>
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="−"
+                    android:textSize="26sp"
+                    android:textColor="@color/azul_escuro"
+                    android:contentDescription="Diminuir quantidade" />
 
                 <TextView
                     android:id="@+id/txtQuantidade"
-                    android:layout_width="80dp"
-                    android:layout_height="48dp"
+                    android:layout_width="100dp"
+                    android:layout_height="52dp"
                     android:gravity="center"
-                    android:text="30"
-                    android:textSize="18sp"
-                    android:textStyle="bold"/>
+                    android:text="1"
+                    android:textSize="25sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/azul_escuro"
+                    android:contentDescription="Quantidade de visitantes" />
 
                 <Button
                     android:id="@+id/btnMais"
-                    android:layout_width="55dp"
-                    android:layout_height="48dp"
-                    android:text="+"/>
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textSize="26sp"
+                    android:textColor="@color/azul_escuro"
+                    android:contentDescription="Aumentar quantidade" />
+
             </LinearLayout>
 
-            <TextView
+            <!-- Aviso -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:padding="10dp"
-                android:text="ⓘ  O grupo pode ter no máximo 30 visitantes."
-                android:textColor="@color/cinza_texto"
-                android:background="@drawable/bg_card"/>
+                android:padding="12dp"
+                android:background="@drawable/bg_card">
 
+                <TextView
+                    android:layout_width="28dp"
+                    android:layout_height="wrap_content"
+                    android:text="ⓘ"
+                    android:textSize="20sp"
+                    android:textColor="@color/azul_escuro"
+                    android:gravity="center" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="O grupo pode ter no máximo 30 visitantes."
+                    android:textSize="13sp"
+                    android:textColor="@color/cinza_texto" />
+
+            </LinearLayout>
+
+            <!-- Continuar -->
             <Button
                 android:id="@+id/btnContinuar"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="18dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
                 android:text="Continuar"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
                 android:textColor="@color/branco"
-                android:background="@drawable/bg_button_dark"/>
+                android:background="@drawable/bg_button_dark" />
 
         </LinearLayout>
     </ScrollView>
+
 </LinearLayout>

@@ -1,83 +1,122 @@
 
-
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/azul_escuro">
 
-    <!-- Imagem de fundo da tela -->
+    <!-- Imagem de fundo centralizada -->
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:src="@drawable/fundo_home"
         android:scaleType="centerCrop"
+        android:translationY="-80dp"
         android:contentDescription="@null" />
 
-    <!-- Conteúdo sobre a imagem -->
+    <!-- Camada escura para melhorar a leitura -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B3001018" />
+
+    <!-- Conteúdo da tela -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="22dp"
-        android:background="#80071923">
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="28dp">
 
+        <!-- Símbolo do museu -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="♫"
-            android:textSize="42sp"
-            android:textColor="@color/branco" />
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textColor="@color/branco"
+            android:shadowColor="#99000000"
+            android:shadowRadius="5"
+            android:shadowDx="2"
+            android:shadowDy="2" />
 
         <Space
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
 
+        <!-- Título -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Bem-vindo(a) ao"
-            android:textSize="18sp"
-            android:textColor="@color/branco" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Museu da Música"
-            android:textSize="30sp"
+            android:text="BEM-VINDO(A) AO"
+            android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="@color/branco" />
+            android:letterSpacing="0.08"
+            android:textColor="#FFE3B0"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="4"
+            android:shadowDx="1"
+            android:shadowDy="2" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="A história da música em&#10;cada instrumento, em cada época."
-            android:textSize="15sp"
-            android:textColor="@color/branco" />
+            android:layout_marginTop="6dp"
+            android:text="Museu da Música"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/branco"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="5"
+            android:shadowDx="2"
+            android:shadowDy="2" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="A história da música em cada instrumento, em cada época."
+            android:textSize="17sp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#F2F4F5"
+            android:shadowColor="#CC000000"
+            android:shadowRadius="4"
+            android:shadowDx="1"
+            android:shadowDy="1" />
+
+        <!-- Botão principal -->
         <Button
             android:id="@+id/btnAgendar"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="30dp"
-            android:text="▣   Agendar visita"
+            android:layout_height="58dp"
+            android:layout_marginTop="28dp"
+            android:text="Agendar visita"
+            android:textSize="17sp"
             android:textStyle="bold"
             android:textColor="@color/azul_escuro"
-            android:background="@drawable/bg_card" />
+            android:background="@drawable/bg_card"
+            android:elevation="4dp" />
 
+        <!-- Botão secundário -->
         <Button
             android:id="@+id/btnMinhasVisitas"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="58dp"
             android:layout_marginTop="12dp"
-            android:text="♙   Minhas visitas"
+            android:text="Minhas visitas"
+            android:textSize="16sp"
+            android:textStyle="bold"
             android:textColor="@color/branco"
             android:background="@drawable/bg_button_outline" />
 
+        <!-- Recursos do museu -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="80dp"
-            android:layout_marginTop="24dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
             android:orientation="horizontal"
             android:gravity="center"
             android:weightSum="3">
@@ -87,27 +126,36 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="♜&#10;Exposições"
+                android:padding="4dp"
+                android:text="♫\nExposições"
                 android:textColor="@color/branco"
-                android:textSize="12sp" />
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="♙&#10;Visitas guiadas"
+                android:padding="4dp"
+                android:text="♙\nVisitas guiadas"
                 android:textColor="@color/branco"
-                android:textSize="12sp" />
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="▣&#10;Eventos especiais"
+                android:padding="4dp"
+                android:text="☆\nEventos especiais"
                 android:textColor="@color/branco"
-                android:textSize="12sp" />
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:lineSpacingExtra="4dp" />
 
         </LinearLayout>
 

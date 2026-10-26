@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/bege">
 
+    <!-- Cabeçalho -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="62dp"
@@ -20,7 +20,8 @@
             android:gravity="center"
             android:text="‹"
             android:textSize="38sp"
-            android:textColor="@color/azul_escuro"/>
+            android:textColor="@color/azul_escuro"
+            android:contentDescription="Voltar" />
 
         <TextView
             android:id="@+id/txtTituloCabecalho"
@@ -31,7 +32,7 @@
             android:text="Escolha a data"
             android:textStyle="bold"
             android:textSize="16sp"
-            android:textColor="@color/azul_escuro"/>
+            android:textColor="@color/azul_escuro" />
 
         <TextView
             android:id="@+id/txtMusica"
@@ -40,118 +41,202 @@
             android:gravity="center"
             android:text="♫"
             android:textSize="25sp"
-            android:textColor="@color/azul_escuro"/>
+            android:textColor="@color/azul_escuro"
+            android:contentDescription="Página inicial" />
     </LinearLayout>
 
-    <LinearLayout
+    <!-- Conteúdo com rolagem -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Selecione a data"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="@color/azul_escuro"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Escolha o dia da sua visita:"
-            android:textColor="@color/cinza_texto"/>
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="310dp"
-            android:layout_marginTop="18dp"
-            android:padding="18dp"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/bg_card">
+            android:padding="20dp">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Selecione a data"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/azul_escuro" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Escolha o dia da sua visita:"
+                android:textSize="15sp"
+                android:textColor="@color/cinza_texto" />
+
+            <!-- Calendário -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:gravity="center_vertical">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:padding="12dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card">
 
-                <TextView
-                    android:layout_width="40dp"
-                    android:layout_height="wrap_content"
-                    android:text="‹"
-                    android:textSize="28sp"/>
+                <!-- Mês anterior e próximo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:gravity="center_vertical">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="Setembro 2026"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
+                    <TextView
+                        android:id="@+id/btnMesAnterior"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:text="‹"
+                        android:textSize="32sp"
+                        android:textColor="@color/azul_escuro"
+                        android:contentDescription="Mês anterior"
+                        android:clickable="true"
+                        android:focusable="true" />
 
-                <TextView
-                    android:layout_width="40dp"
+                    <TextView
+                        android:id="@+id/txtMesAno"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Outubro 2026"
+                        android:textStyle="bold"
+                        android:textSize="17sp"
+                        android:textColor="@color/azul_escuro" />
+
+                    <TextView
+                        android:id="@+id/btnProximoMes"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:text="›"
+                        android:textSize="32sp"
+                        android:textColor="@color/azul_escuro"
+                        android:contentDescription="Próximo mês"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <!-- Dias da semana -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="D"
+                        android:textStyle="bold"
+                        android:textColor="@color/cinza_texto" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="S"
+                        android:textStyle="bold"
+                        android:textColor="@color/cinza_texto" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="T"
+                        android:textStyle="bold"
+                        android:textColor="@color/cinza_texto" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Q"
+                        android:textStyle="bold"
+                        android:textColor="@color/cinza_texto" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Q"
+                        android:textStyle="bold"
+                        android:textColor="@color/cinza_texto" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="S"
+                        android:textStyle="bold"
+                        android:textColor="@color/cinza_texto" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="S"
+                        android:textStyle="bold"
+                        android:textColor="@color/cinza_texto" />
+                </LinearLayout>
+
+                <!-- Os dias serão criados pelo Java -->
+                <LinearLayout
+                    android:id="@+id/containerDias"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="right"
-                    android:text="›"
-                    android:textSize="28sp"/>
+                    android:orientation="vertical" />
+
             </LinearLayout>
 
+            <!-- Data selecionada -->
             <TextView
-                android:layout_width="match_parent"
-                android:layout_height="35dp"
-                android:gravity="center"
-                android:text="D     S     T     Q     Q     S     S"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="ⓘ  Data selecionada:"
                 android:textStyle="bold"
-                android:textSize="12sp"/>
+                android:textSize="15sp"
+                android:textColor="@color/azul_escuro" />
 
             <TextView
+                android:id="@+id/txtDataSelecionada"
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:gravity="center"
-                android:lineSpacingExtra="8dp"
-                android:text="      1     2     3     4     5&#10;6     7     8     9    10    11    12&#10;13   14"
-                android:textSize="13sp"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Nenhuma data selecionada"
+                android:textSize="15sp"
+                android:textColor="@color/cinza_texto" />
 
-            <TextView
-                android:id="@+id/dia15"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:text="15"
+            <!-- Continuar -->
+            <Button
+                android:id="@+id/btnContinuar"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="22dp"
+                android:text="Continuar"
+                android:textSize="16sp"
+                android:textStyle="bold"
                 android:textColor="@color/branco"
-                android:textStyle="bold"
-                android:background="@drawable/bg_button_dark"/>
+                android:background="@drawable/bg_button_dark" />
 
         </LinearLayout>
+    </ScrollView>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="ⓘ  Data selecionada:"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:id="@+id/txtDataSelecionada"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:text="15 de setembro de 2026"/>
-
-        <Button
-            android:id="@+id/btnContinuar"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="18dp"
-            android:text="Continuar"
-            android:textColor="@color/branco"
-            android:background="@drawable/bg_button_dark"/>
-
-    </LinearLayout>
 </LinearLayout>

@@ -6,11 +6,14 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import android.text.Editable;
+import android.text.TextWatcher;
+
 import com.example.museudamusica.R;
 
 public class DadosGrupoActivity extends BaseActivity {
 
-    private int quantidade = 30;
+    private int quantidade = 1;
     private TextView txtQuantidade;
 
     @Override
@@ -26,6 +29,61 @@ public class DadosGrupoActivity extends BaseActivity {
         EditText telefone = findViewById(R.id.edtTelefone);
 
         telefone.setInputType(InputType.TYPE_CLASS_PHONE);
+
+        telefone.addTextChangedListener(new TextWatcher() {
+
+            private boolean editando = false;
+
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (editando) {
+                    return;
+                }
+
+                editando = true;
+
+                String numeros = s.toString().replaceAll("[^0-9]", "");
+
+                // Limita o telefone a 11 dígitos.
+                if (numeros.length() > 11) {
+                    numeros = numeros.substring(0, 11);
+                }
+
+                String formatado;
+
+                if (numeros.isEmpty()) {
+                    formatado = "";
+                } else if (numeros.length() <= 2) {
+                    formatado = "(" + numeros;
+                } else if (numeros.length() <= 6) {
+                    formatado = "(" + numeros.substring(0, 2)
+                            + ") " + numeros.substring(2);
+                } else if (numeros.length() <= 10) {
+                    formatado = "(" + numeros.substring(0, 2)
+                            + ") " + numeros.substring(2, 6)
+                            + "-" + numeros.substring(6);
+                } else {
+                    formatado = "(" + numeros.substring(0, 2)
+                            + ") " + numeros.substring(2, 7)
+                            + "-" + numeros.substring(7);
+                }
+
+                telefone.setText(formatado);
+                telefone.setSelection(formatado.length());
+
+                editando = false;
+            }
+        });
 
         txtQuantidade = findViewById(R.id.txtQuantidade);
         Button menos = findViewById(R.id.btnMenos);
