@@ -1,5 +1,5 @@
 
-package com.example.museudamusica.activity;
+package com.example.museudamusica.activity.activity;
 
 import android.content.Intent;
 import android.os.Bundle;

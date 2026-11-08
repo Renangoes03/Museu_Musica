@@ -11,45 +11,45 @@
 
         <!-- Login e cadastro -->
         <activity
-            android:name=".activity.LoginActivity"
+            android:name=".activity.activity.LoginActivity"
             android:exported="false" />
 
         <activity
-            android:name=".activity.CadastroActivity"
+            android:name=".activity.activity.CadastroActivity"
             android:exported="false" />
 
         <!-- Agendamentos -->
         <activity
-            android:name=".activity.MinhasVisitasActivity"
+            android:name=".activity.activity.MinhasVisitasActivity"
             android:exported="false" />
 
         <activity
-            android:name=".activity.AgendamentoRealizadoActivity"
+            android:name=".activity.activity.AgendamentoRealizadoActivity"
             android:exported="false" />
 
         <activity
-            android:name=".activity.ConfirmacaoActivity"
+            android:name=".activity.activity.ConfirmacaoActivity"
             android:exported="false" />
 
         <activity
-            android:name=".activity.DadosGrupoActivity"
+            android:name=".activity.activity.DadosGrupoActivity"
             android:exported="false" />
 
         <activity
-            android:name=".activity.HorarioActivity"
+            android:name=".activity.activity.HorarioActivity"
             android:exported="false" />
 
         <activity
-            android:name=".activity.DataActivity"
+            android:name=".activity.activity.DataActivity"
             android:exported="false" />
 
         <activity
-            android:name=".activity.TipoVisitaActivity"
+            android:name=".activity.activity.TipoVisitaActivity"
             android:exported="false" />
 
         <!-- Tela inicial -->
         <activity
-            android:name=".activity.MainActivity"
+            android:name=".activity.activity.MainActivity"
             android:exported="true">
 
             <intent-filter>

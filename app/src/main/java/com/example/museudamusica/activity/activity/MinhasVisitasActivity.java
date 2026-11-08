@@ -1,4 +1,4 @@
-package com.example.museudamusica.activity;
+package com.example.museudamusica.activity.activity;
 
 import android.os.Bundle;
 import android.widget.Button;

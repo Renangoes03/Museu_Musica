@@ -1,4 +1,4 @@
-package com.example.museudamusica.activity;
+package com.example.museudamusica.activity.activity;
 
 public class DadosAgendamento {
 
